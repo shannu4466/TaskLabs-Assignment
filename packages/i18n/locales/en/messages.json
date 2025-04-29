@@ -4,8 +4,8 @@
     "message": "Chrome extension boilerplate developed with Vite, React and Typescript"
   },
   "extensionName": {
-    "description": "Extension name",
-    "message": "Chrome extension boilerplate"
+    "description": "Donwload Tables and Images of any websites.",
+    "message": "Download Extension"
   },
   "toggleTheme": {
     "message": "Toggle theme"
@@ -15,11 +15,11 @@
   },
   "greeting": {
     "description": "Greeting message",
-    "message": "Hello, My name is $NAME$",
+    "message": "Hello, My name is Shanmukh",
     "placeholders": {
       "name": {
         "content": "$1",
-        "example": "John Doe"
+        "example": "shanmukh"
       }
     }
   },

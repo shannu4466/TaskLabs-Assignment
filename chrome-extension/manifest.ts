@@ -48,8 +48,9 @@ const manifest = {
   },
   content_scripts: [
     {
-      matches: ['http://*/*', 'https://*/*', '<all_urls>'],
-      js: ['content/index.iife.js'],
+      matches: ['<all_urls>'],
+      js: ['contentScript.js'],
+      run_at: 'document_idle',
     },
     {
       matches: ['http://*/*', 'https://*/*', '<all_urls>'],
@@ -67,6 +68,7 @@ const manifest = {
       matches: ['*://*/*'],
     },
   ],
+
   side_panel: {
     default_path: 'side-panel/index.html',
   },

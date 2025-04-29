@@ -1,26 +1,19 @@
-import { resolve } from 'node:path';
-import { makeEntryPointPlugin } from '@extension/hmr';
-import { withPageConfig } from '@extension/vite-config';
-import { IS_DEV } from '@extension/env';
+import { defineConfig } from 'vite';
+import path from 'path';
 
-const rootDir = resolve(import.meta.dirname);
-const srcDir = resolve(rootDir, 'src');
-
-export default withPageConfig({
-  resolve: {
-    alias: {
-      '@src': srcDir,
-    },
-  },
-  publicDir: resolve(rootDir, 'public'),
-  plugins: [IS_DEV && makeEntryPointPlugin()],
+export default defineConfig({
   build: {
+    outDir: path.resolve(__dirname, 'dist'),
+    emptyOutDir: true,
     lib: {
-      name: 'ContentScript',
-      fileName: 'index',
+      entry: path.resolve(__dirname, 'src/contentScript.ts'),
       formats: ['iife'],
-      entry: resolve(srcDir, 'index.ts'),
+      name: 'ContentScript'
     },
-    outDir: resolve(rootDir, '..', '..', 'dist', 'content'),
-  },
+    rollupOptions: {
+      output: {
+        entryFileNames: `contentScript.js`
+      }
+    }
+  }
 });

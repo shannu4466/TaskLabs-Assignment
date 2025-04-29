@@ -28,3 +28,30 @@ code {
   border-radius: 0.25rem;
   padding: 0.2rem 0.5rem;
 }
+
+.container{
+  background-color: rgb(34, 33, 33);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.download-btn{
+  background-color: #ff4d61;
+  border-radius: 15px;
+  padding: 10px;
+  font-style: 'sans-serif';
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+}
+
+.heading{
+  font-size: 25px;
+  font-family: 'sans-serif';
+  font-weight: bold;
+  color: white;
+}
